@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueryLab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>QueryLab</h1>
+    <p id="backend-status" role="status">Checking connection…</p>
+  </header>
+
+  <main class="workbench">
+    <section class="toolbar" aria-label="Query settings">
+      <label for="database">Database
+        <select id="database" onchange="loadSchema()" disabled>
+          <option value="">Loading databases…</option>
+        </select>
+      </label>
+      <label for="model">Model
+        <select id="model">
+          <option value="base">Original Qwen 3B</option>
+          <option value="lora">Qwen 3B + LoRA</option>
+        </select>
+      </label>
+      <label for="schema-mode">Schema context
+        <select id="schema-mode">
+          <option value="retrieved">Relevant tables (BM25)</option>
+          <option value="full">Full database schema</option>
+        </select>
+      </label>
+      <button id="schema-toggle" class="text-button" type="button"
+              onclick="toggleSchema()" aria-expanded="false" aria-controls="schema-panel" disabled>
+        View schema
+      </button>
+    </section>
+
+    <div class="database-info">
+      <span id="db-name">Loading database…</span>
+      <p id="mode-notice" role="status">Connecting to the database…</p>
+    </div>
+
+    <section id="schema-panel" class="schema-panel hidden" aria-labelledby="schema-heading">
+      <div class="section-heading"><h2 id="schema-heading">Database schema</h2></div>
+      <pre id="schema-text">Loading schema…</pre>
+    </section>
+
+    <section class="question-section" aria-labelledby="question-heading">
+      <label id="question-heading" class="question-label" for="question">Question</label>
+      <textarea id="question" maxlength="4000" rows="3"
+                placeholder="Ask a question about the selected database."></textarea>
+      <div class="question-actions">
+        <div id="suggestions" class="suggestions" aria-label="Example questions"></div>
+        <button id="run-btn" class="primary-button" type="button" onclick="runQuery()" disabled>
+          <span>Run query</span>
+        </button>
+      </div>
+      <div class="query-status-row">
+        <p id="query-status" role="status" aria-live="polite"></p>
+        <span class="keyboard-hint">Ctrl / Cmd + Enter to run</span>
+      </div>
+    </section>
+
+    <section id="error-panel" class="error-panel hidden" role="alert"></section>
+
+    <section id="results" class="output-grid" aria-label="Query output" aria-busy="false">
+      <section class="sql-section" aria-labelledby="sql-heading">
+        <div class="section-heading">
+          <h2 id="sql-heading">Generated SQL</h2>
+          <button id="copy-btn" class="text-button" type="button" onclick="copySQL()" disabled>Copy SQL</button>
+        </div>
+        <pre class="sql-panel"><code id="sql-output" class="placeholder">Your generated SQL will appear here.</code></pre>
+        <p id="query-context" class="context-note"></p>
+      </section>
+
+      <section class="data-section" aria-labelledby="results-heading">
+        <div class="section-heading">
+          <h2 id="results-heading">Results</h2>
+          <div class="result-meta"><span id="row-count"></span><span id="runtime"></span></div>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <p id="empty-message">Run a question to view matching rows.</p>
+        </div>
+        <div id="table-wrap" class="table-wrap hidden">
+          <table id="result-table" aria-label="Database query results"></table>
+        </div>
+        <p id="truncated-note" class="context-note"></p>
+      </section>
+    </section>
+
+    <footer>Read-only queries. A query running successfully does not guarantee a correct answer. Review the SQL and results.</footer>
+  </main>
+</body>
+</html>

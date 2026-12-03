@@ -1,0 +1,23 @@
+{
+  "predictions": [
+    {
+      "model": "base",
+      "sql": "SELECT COUNT(*) FROM book WHERE num_pages > 300",
+      "correct": true,
+      "error": ""
+    },
+    {
+      "model": "lora",
+      "sql": "SELECT COUNT(*) FROM book WHERE num_pages > 300",
+      "correct": true,
+      "error": ""
+    },
+    {
+      "model": "base",
+      "sql": "SELECT COUNT(*) FROM book WHERE num_pages > 300",
+      "correct": true,
+      "error": ""
+    }
+  ],
+  "base_sql_unchanged": true
+}
