@@ -1,4 +1,4 @@
-# Text-to-SQL Capstone
+# Text-to-SQL
 Exploring whether LoRA fine-tuning and schema retrieval improve a small language model's ability to generate SQL from English questions.
 
 ## What the application does
